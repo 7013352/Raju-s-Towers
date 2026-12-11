@@ -5,7 +5,7 @@ import nodemailer from "nodemailer";
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || "https://gmail.com",
   port: Number(process.env.SMTP_PORT) || 465,
-  secure: true,
+  secure: Number(process.env.SMTP_PORT) === 465,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
@@ -38,7 +38,7 @@ const app = new Elysia()
         });
 
         await transporter.sendMail({
-          from: `"Raju's Towers Concierge" <${process.env.SMTP_USER}>`,
+          from: `"Raju's Towers Concierge" <${process.env.RECEIVER_EMAIL}>`,
           to: email,
           subject: `Your Private Viewing Request at Raju's Towers`,
           html: `
